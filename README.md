@@ -23,7 +23,7 @@ The Challenge instructions are located here - https://cloudresumechallenge.dev/d
     - AWS vault is used to create and store users in local computer heystore in order to login and use for the aws CLI
     - Install - `winget install ByteNess.aws-vault`
     - Validate - `aws-vault --version`
-    - # Store AWS credentials for the "jonsmith" profile
-        $ aws-vault add jonsmith
-        Enter Access Key Id: ABDCDEFDASDASF
-        Enter Secret Key: %%%
+    - ### Store AWS credentials for the "jonsmith" profile
+        . $ aws-vault add jonsmith
+        . Enter Access Key Id: ABDCDEFDASDASF
+        . Enter Secret Key: %%%
