@@ -17,7 +17,25 @@ Resources:
   MyResume:
     Type   : AWS::S3::Bucket
     Properties:
-      BucketName: resume-website-crc  
+      BucketName: resume-website-crc
+      # AccessControl: PublicRead
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: error.html
+  
+  MyResumeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref MyResume
+      PolicyDocument:
+        Id: PublicReadBucketPolicyForMyResumeBucket
+        Version: '2012-10-17'
+        Statement:
+          - Action: 's3:GetObject'
+            Effect: Allow
+            Resource: !Sub '${MyResume.Arn}/*'
+            Principal: '*'
+  
 
   HelloWorldFunction:
     Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
