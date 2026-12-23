@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhisek Chowdhury | Automation Lead</title>
+  <meta name="description" content="Portfolio and interactive resume of Abhisek Chowdhury, an Automation Lead with 10+ years of experience in software testing, web and mobile automation, and CI/CD." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#060913',
+            surface: '#0D1323',
+            surfaceElevated: '#131C31',
+            cyanGlow: '#38BDF8',
+            indigoGlow: '#818CF8',
+            emeraldGlow: '#10B981',
+            amberGlow: '#F59E0B',
+          },
+          animation: {
+            'blob': 'blob 12s infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+              '66%': { transform: 'translate(-20px, 25px) scale(0.95)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- External Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-architect-light dark:bg-architect-dark text-slate-900 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyanGlow/30 selection:text-cyanGlow">
+
+  <!-- Ambient Floating Glow Orbs (Dark Mode Aesthetic Depth) -->
+  <div class="ambient-orb fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyanGlow/15 dark:bg-cyanGlow/10 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-indigoGlow/15 dark:bg-indigoGlow/10 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    <div class="absolute -bottom-24 left-1/3 w-96 h-96 bg-emeraldGlow/10 dark:bg-emeraldGlow/10 rounded-full blur-3xl animate-blob" style="animation-delay: 8s;"></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent no-print">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-cyanGlow via-indigoGlow to-emeraldGlow transition-all duration-150"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 backdrop-blur-md text-white border border-cyanGlow/30 shadow-2xl text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emeraldGlow animate-ping"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/75 dark:bg-void/75 border-b border-slate-200/70 dark:border-white/[0.07] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <img src="Abhi_ico.png" alt="Abhisek Chowdhury" class="w-8 h-8 rounded-lg object-cover object-top ring-1 ring-cyanGlow/50 group-hover:scale-105 transition-transform" />
+        <span class="font-mono font-bold text-base tracking-tight text-slate-900 dark:text-white">
+          abhisek<span class="text-cyanGlow">.cloud</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-surface/80 p-1 rounded-xl border border-slate-200/60 dark:border-white/[0.06]">
+        <a href="#experience" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-surfaceElevated transition-all">Experience</a>
+        <a href="#skills" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-surfaceElevated transition-all">Skills</a>
+        <a href="#certifications" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-surfaceElevated transition-all">AWS Cert</a>
+        <a href="#projects" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-surfaceElevated transition-all">Projects</a>
+        <a href="#education" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-surfaceElevated transition-all">Education</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-700 dark:text-slate-300 hover:border-cyanGlow dark:hover:border-cyanGlow transition-all shadow-sm">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyanGlow to-sky-500 hover:from-sky-400 hover:to-indigoGlow text-void font-semibold text-xs sm:text-sm shadow-lg shadow-cyanGlow/20 transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-20 sm:space-y-28">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Column: Identity, DP & Contact -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Profile Avatar + Status Badges Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="avatar-ring w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-start">
+            <img src="profile.png" alt="Abhisek Chowdhury — Automation Lead" class="avatar-img w-full h-full bg-surface" />
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-emeraldGlow/10 text-emerald-700 dark:text-emeraldGlow border border-emeraldGlow/25 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldGlow opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldGlow"></span>
+                </span>
+                10+ Yrs QA Automation Lead
+              </span>
+
+              <a href="https://www.credly.com/users/abhishek-chowdhury.6e2afc29/badges/credly" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-400 transition-all shadow-sm">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>AWS Certified Cloud Practitioner (CLF-C02)</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </a>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+              Abhisek <span class="gradient-text">Chowdhury</span>
+            </h1>
+          </div>
+        </div>
+
+        <p class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2">
+          <span>Automation Lead</span>
+          <span class="text-cyanGlow">&bull;</span>
+          <span>Web &amp; Mobile Test Automation</span>
+          <span class="text-cyanGlow">&bull;</span>
+          <span>AWS Cloud Practitioner</span>
+        </p>
+
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg max-w-2xl">
+          Results-driven Automation Lead with 10+ years of experience in software testing, specializing in web and mobile automation. Proficient with Selenium, SeeTest, Appium, and Core Java, with a record of designing test strategies and automation frameworks that improve product quality. AWS Certified Cloud Practitioner, currently expanding into cloud services, Linux, networking, DevOps, and infrastructure automation.
+        </p>
+
+        <!-- Interactive Contact Action Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-xl">
+          <button onclick="copyText('abhisek.113062@gmail.com', 'Email address copied!')" class="glass-card spotlight-card group flex items-center justify-between px-4 py-3 rounded-xl text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-lg bg-cyanGlow/10 text-cyanGlow shrink-0">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <div class="truncate">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Email</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 truncate">abhisek.113062@gmail.com</div>
+              </div>
+            </div>
+            <i data-lucide="copy" class="w-4 h-4 text-slate-400 group-hover:text-cyanGlow transition-colors shrink-0 ml-2 no-print"></i>
+          </button>
+
+          <button onclick="copyText('+91 90082 85136', 'Phone number copied!')" class="glass-card spotlight-card group flex items-center justify-between px-4 py-3 rounded-xl text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-lg bg-emeraldGlow/10 text-emeraldGlow shrink-0">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </div>
+              <div class="truncate">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Phone</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 truncate">+91 90082 85136</div>
+              </div>
+            </div>
+            <i data-lucide="copy" class="w-4 h-4 text-slate-400 group-hover:text-emeraldGlow transition-colors shrink-0 ml-2 no-print"></i>
+          </button>
+
+          <a href="https://github.com/mrsky-lurk/" target="_blank" rel="noopener noreferrer" class="glass-card spotlight-card group flex items-center justify-between px-4 py-3 rounded-xl">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-lg bg-indigoGlow/10 text-indigoGlow shrink-0">
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </div>
+              <div class="truncate">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">GitHub</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 truncate">github.com/mrsky-lurk</div>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-indigoGlow transition-colors shrink-0 ml-2 no-print"></i>
+          </a>
+
+          <div class="glass-card flex items-center gap-3 px-4 py-3 rounded-xl">
+            <div class="p-2 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Location</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 truncate">Santoshpur, Kolkata, West Bengal 700075</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Elevated Interactive CLI Terminal -->
+      <div class="lg:col-span-5 no-print animate-float">
+        <div class="rounded-2xl overflow-hidden bg-[#090E1A]/95 backdrop-blur-xl border border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/5">
+          <!-- Window Titlebar -->
+          <div class="px-4 py-3.5 bg-[#10172A] border-b border-slate-800/90 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#FF5F56] shadow-sm"></span>
+              <span class="w-3 h-3 rounded-full bg-[#FFBD2E] shadow-sm"></span>
+              <span class="w-3 h-3 rounded-full bg-[#27C93F] shadow-sm"></span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-mono text-slate-400">
+              <i data-lucide="terminal" class="w-3.5 h-3.5 text-cyanGlow"></i>
+              <span>abhisek@aws-qa:~</span>
+            </div>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emeraldGlow/10 text-emeraldGlow border border-emeraldGlow/25">
+              CLF-C02
+            </span>
+          </div>
+
+          <!-- Terminal Output Viewport -->
+          <div id="terminal-output" class="p-5 font-mono text-xs sm:text-[13px] text-slate-300 space-y-3 min-h-[245px] max-h-[270px] overflow-y-auto leading-relaxed">
+            <div class="text-slate-500"># Select an executable below to inspect live telemetry:</div>
+            <div>
+              <span class="text-emeraldGlow">abhisek@aws-qa:~$</span> <span class="text-white font-medium">aws sts get-caller-identity</span>
+            </div>
+            <div class="pl-3.5 border-l-2 border-cyanGlow/50 text-slate-300 space-y-1">
+              <div><span class="text-cyanGlow">"Architect"</span>: "Abhisek Chowdhury",</div>
+              <div><span class="text-cyanGlow">"Experience"</span>: "10+ Years (Web, Mobile, API)",</div>
+              <div><span class="text-cyanGlow">"AWS_Cert"</span>: "Cloud Practitioner (CLF-C02), Dec 2026",</div>
+              <div><span class="text-cyanGlow">"Stack"</span>: ["Core Java", "Selenium", "SeeTest", "Appium", "Jenkins"]</div>
+            </div>
+            <div class="pt-1">
+              <span class="text-emeraldGlow">abhisek@aws-qa:~$</span> <span class="inline-block w-2 h-4 bg-cyanGlow align-middle cursor-blink"></span>
+            </div>
+          </div>
+
+          <!-- Command Bar -->
+          <div class="px-4 py-3 bg-[#0C1222] border-t border-slate-800/90 flex flex-wrap gap-2">
+            <button onclick="runTerminalCmd('whoami')" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-cyanGlow/20 hover:border-cyanGlow/50 text-cyanGlow font-mono text-xs border border-slate-700/80 transition-all">
+              $ whoami
+            </button>
+            <button onclick="runTerminalCmd('aws')" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-amber-500/20 hover:border-amber-400/50 text-amber-300 font-mono text-xs border border-slate-700/80 transition-all">
+              $ aws-cert
+            </button>
+            <button onclick="runTerminalCmd('suite')" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-emeraldGlow/20 hover:border-emeraldGlow/50 text-emeraldGlow font-mono text-xs border border-slate-700/80 transition-all">
+              $ run-suite
+            </button>
+            <button onclick="runTerminalCmd('interests')" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-indigoGlow/20 hover:border-indigoGlow/50 text-indigoGlow font-mono text-xs border border-slate-700/80 transition-all">
+              $ interests
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO METRICS STRIP -->
+    <section class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div class="glass-card spotlight-card p-6 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="p-2 rounded-xl bg-cyanGlow/10 text-cyanGlow"><i data-lucide="layers" class="w-5 h-5"></i></span>
+          <span class="text-[11px] font-mono text-slate-400">TENURE</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-display">10+ Years</div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Automation &amp; QA Leadership</div>
+      </div>
+
+      <div class="glass-card spotlight-card p-6 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+          <span class="text-[11px] font-mono text-amber-400">VERIFIED</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-display">AWS CLF-C02</div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Certified Cloud Practitioner</div>
+      </div>
+
+      <div class="glass-card spotlight-card p-6 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="p-2 rounded-xl bg-emeraldGlow/10 text-emeraldGlow"><i data-lucide="trophy" class="w-5 h-5"></i></span>
+          <span class="text-[11px] font-mono text-emeraldGlow">2017–2019</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-display">3x Winner</div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Outstanding Performer of Year</div>
+      </div>
+
+      <div class="glass-card spotlight-card p-6 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="p-2 rounded-xl bg-indigoGlow/10 text-indigoGlow"><i data-lucide="cpu" class="w-5 h-5"></i></span>
+          <span class="text-[11px] font-mono text-indigoGlow">FULL-STACK QA</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-display">Web+Mob+API</div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Hybrid CI/CD Frameworks</div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE TIMELINE -->
+    <section id="experience" class="reveal space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow font-semibold">01 / Career Trajectory</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Work Experience</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono">May 2016 — Oct 2026</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-10 space-y-10 before:content-[''] before:absolute before:left-[7px] sm:before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-cyanGlow before:via-indigoGlow before:to-emeraldGlow">
+
+        <!-- Role 1: SRKay Consulting Group -->
+        <div class="relative group">
+          <span class="absolute -left-[24px] sm:-left-[36px] top-2 w-4 h-4 rounded-full bg-cyanGlow ring-4 ring-slate-50 dark:ring-void shadow-[0_0_15px_rgba(56,189,248,0.8)]"></span>
+
+          <div class="glass-card spotlight-card p-6 sm:p-8 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">SRKay Consulting Group</h3>
+                <p class="text-sm sm:text-base font-semibold text-sky-600 dark:text-cyanGlow mt-0.5">Web Application Automation QA</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyanGlow/10 text-sky-700 dark:text-cyanGlow border border-cyanGlow/25 self-start sm:self-auto">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                Oct 2020 – Oct 2026
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow shrink-0 mt-1"></i>
+                <span>Mentored and guided automation engineers, conducting code reviews and enforcing automation standards to improve code quality and delivery efficiency.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow shrink-0 mt-1"></i>
+                <span>Collaborated with cross-functional stakeholders—including Product Owners, Developers, and Business Analysts—to align testing strategy with business objectives and release timelines.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow shrink-0 mt-1"></i>
+                <span>Conducted requirement analysis, defined test strategies, and oversaw the creation and review of certification test cases to ensure comprehensive coverage.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow shrink-0 mt-1"></i>
+                <span>Led the design and development of reusable automation frameworks and object libraries using <strong class="text-slate-900 dark:text-white">Selenium</strong> and <strong class="text-slate-900 dark:text-white">Java</strong>, improving scalability and maintainability.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-cyanGlow shrink-0 mt-1"></i>
+                <span>Integrated a hybrid framework for <strong class="text-slate-900 dark:text-white">RESTful</strong> and <strong class="text-slate-900 dark:text-white">SOAP</strong> API calls, supporting end-to-end testing and Jenkins CI/CD.</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-emeraldGlow/15 via-emeraldGlow/5 to-transparent border border-emeraldGlow/30 flex items-start gap-3.5">
+              <div class="p-2 rounded-lg bg-emeraldGlow/20 text-emeraldGlow shrink-0">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                <strong class="text-emerald-700 dark:text-emeraldGlow font-semibold">Achievement:</strong> Successfully implemented an <strong>execution scheduler</strong> to enhance the framework.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2: LTI Mindtree Ltd. -->
+        <div class="relative group">
+          <span class="absolute -left-[24px] sm:-left-[36px] top-2 w-4 h-4 rounded-full bg-emeraldGlow ring-4 ring-slate-50 dark:ring-void shadow-[0_0_15px_rgba(16,185,129,0.8)]"></span>
+
+          <div class="glass-card spotlight-card p-6 sm:p-8 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">LTI Mindtree Ltd.</h3>
+                <p class="text-sm sm:text-base font-semibold text-emerald-600 dark:text-emeraldGlow mt-0.5">Mobile App Automation QA</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-emeraldGlow/10 text-emerald-700 dark:text-emeraldGlow border border-emeraldGlow/25 self-start sm:self-auto">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                May 2016 – Sept 2020
+              </span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-emeraldGlow shrink-0 mt-1"></i>
+                <span>Executed requirement analysis, stakeholder clarifications, and authored certification test cases focused on high-ROI test automation.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-emeraldGlow shrink-0 mt-1"></i>
+                <span>Developed and maintained cross-platform mobile automation scripts covering <strong class="text-slate-900 dark:text-white">iOS, Android, iPad, and mWeb</strong> environments.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-emeraldGlow shrink-0 mt-1"></i>
+                <span>Led the end-to-end framework migration from <strong class="text-slate-900 dark:text-white">SeeTest</strong> to <strong class="text-slate-900 dark:text-white">Appium</strong>, significantly improving automated testing efficiency and maintainability.</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent border border-amber-500/30 flex items-start gap-3.5">
+              <div class="p-2 rounded-lg bg-amber-500/20 text-amber-400 shrink-0">
+                <i data-lucide="award" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                <strong class="text-amber-700 dark:text-amber-400 font-semibold">Honors &amp; Awards:</strong> Recognized as <strong>'Outstanding Performer of the Year'</strong> for three consecutive years (<strong>2017 – 2019</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FILTERABLE TECHNICAL SKILLS MATRIX -->
+    <section id="skills" class="reveal space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow font-semibold">02 / Technical Arsenal</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Core Expertise &amp; Stack</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 no-print" id="skill-filters">
+          <button data-filter="all" class="skill-filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-gradient-to-r from-cyanGlow to-sky-500 text-void shadow-md shadow-cyanGlow/20 transition-all">
+            All Stack
+          </button>
+          <button data-filter="automation" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/80 dark:bg-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-cyanGlow transition-all">
+            QA &amp; Frameworks
+          </button>
+          <button data-filter="api-cicd" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/80 dark:bg-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-cyanGlow transition-all">
+            API, Build &amp; CI/CD
+          </button>
+          <button data-filter="cloud-sys" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/80 dark:bg-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-cyanGlow transition-all">
+            AWS Cloud &amp; Systems
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+
+        <!-- Card 1: Automation & Frameworks -->
+        <div data-category="automation" class="skill-card glass-card spotlight-card p-6 rounded-2xl space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="p-3 rounded-xl bg-emeraldGlow/10 text-emeraldGlow border border-emeraldGlow/20">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Automation &amp; Frameworks</h3>
+              <p class="text-xs text-slate-400 font-mono">Web &amp; Mobile Architecture</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Selenium WebDriver</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Appium</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">SeeTest</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Core Java</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">BDD (JBehave)</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Page Object Model</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">TestNG</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Extent Reports</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Testing & Management -->
+        <div data-category="automation" class="skill-card glass-card spotlight-card p-6 rounded-2xl space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="p-3 rounded-xl bg-cyanGlow/10 text-cyanGlow border border-cyanGlow/20">
+              <i data-lucide="check-square" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">QA Strategy &amp; Data</h3>
+              <p class="text-xs text-slate-400 font-mono">Governance &amp; Validation</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Functional &amp; Regression</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">UAT &amp; Cross-Browser</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">iOS, Android &amp; iPad</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">HP ALM</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">XRAY</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Oracle SQL</span>
+          </div>
+        </div>
+
+        <!-- Card 3: API Testing -->
+        <div data-category="api-cicd" class="skill-card glass-card spotlight-card p-6 rounded-2xl space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="p-3 rounded-xl bg-indigoGlow/10 text-indigoGlow border border-indigoGlow/20">
+              <i data-lucide="webhook" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">API &amp; Service Layer</h3>
+              <p class="text-xs text-slate-400 font-mono">Contract &amp; Integration</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">REST Assured</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Postman</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">SoapUI</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Swagger / OpenAPI</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">REST &amp; SOAP Hybrid</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Build, CI/CD & Version Control -->
+        <div data-category="api-cicd" class="skill-card glass-card spotlight-card p-6 rounded-2xl space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <i data-lucide="git-branch" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Build, CI/CD &amp; VCS</h3>
+              <p class="text-xs text-slate-400 font-mono">Continuous Delivery</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Jenkins Pipelines</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Maven</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Gradle</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Git</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Bitbucket</span>
+          </div>
+        </div>
+
+        <!-- Card 5: AWS Cloud & DevOps -->
+        <div data-category="cloud-sys" class="skill-card glass-card spotlight-card p-6 rounded-2xl space-y-5 ring-1 ring-cyanGlow/25">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3.5">
+              <div class="p-3 rounded-xl bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">
+                <i data-lucide="cloud" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">AWS Cloud &amp; DevOps</h3>
+                <p class="text-xs text-cyanGlow font-mono">CLF-C02 Certified</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-cyanGlow/10 text-sky-700 dark:text-cyanGlow border border-cyanGlow/25">AWS EC2</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-cyanGlow/10 text-sky-700 dark:text-cyanGlow border border-cyanGlow/25">AWS S3</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-cyanGlow/10 text-sky-700 dark:text-cyanGlow border border-cyanGlow/25">AWS VPC</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Docker Basics</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">CI/CD Pipelines</span>
+          </div>
+        </div>
+
+        <!-- Card 6: Systems & Networking -->
+        <div data-category="cloud-sys" class="skill-card glass-card spotlight-card p-6 rounded-2xl space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="p-3 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Systems &amp; Networking</h3>
+              <p class="text-xs text-slate-400 font-mono">OS &amp; Infrastructure</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Linux &amp; Shell CLI</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">TCP/IP</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">DNS</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">HTTP / HTTPS</span>
+            <span class="skill-pill px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100/90 dark:bg-void/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10">Systems Thinking</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & ACTIVE EXPLORATION -->
+    <section id="certifications" class="reveal space-y-8">
+      <div class="border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">03 / Credentials &amp; R&amp;D</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Certifications &amp; Current Focus</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Featured AWS Gold Shimmer Card -->
+        <div class="lg:col-span-7 aws-gold-card glass-card p-7 sm:p-8 rounded-2xl border border-amber-500/40 dark:border-amber-400/40 flex flex-col justify-between gap-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-mono font-semibold border border-amber-500/30">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+                VERIFIED AWS CREDENTIAL
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                AWS Certified Cloud Practitioner (CLF-C02)
+              </h3>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                Amazon Web Services (AWS) &bull; Issued Dec 2026
+              </p>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/10 border border-amber-400/30 flex items-center justify-center shrink-0 shadow-inner">
+              <i data-lucide="award" class="w-9 h-9 text-amber-400"></i>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Foundational understanding of cloud concepts, AWS services, and infrastructure.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200/70 dark:border-white/10">
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-emeraldGlow"></span>
+              <span>Issued via Credly Digital Badging</span>
+            </div>
+            <a href="https://www.credly.com/users/abhishek-chowdhury.6e2afc29/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-void font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all no-print">
+              <span>Verify on Credly</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Current Exploration Card -->
+        <div class="lg:col-span-5 glass-card spotlight-card p-7 sm:p-8 rounded-2xl flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 rounded-xl bg-indigoGlow/15 text-indigoGlow">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Current Interests &amp; R&amp;D</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Expanding into cloud and systems, including AWS services, DevOps, system architecture, scalability, reliability, resilience, and AI infrastructure:
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-cyanGlow/10 text-sky-700 dark:text-cyanGlow border border-cyanGlow/25">
+              <i data-lucide="cloud-cog" class="w-3.5 h-3.5"></i> AWS Cloud Services
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-indigoGlow/10 text-indigo-700 dark:text-indigoGlow border border-indigoGlow/25">
+              <i data-lucide="blocks" class="w-3.5 h-3.5"></i> System Design &amp; Thinking
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-emeraldGlow/10 text-emerald-700 dark:text-emeraldGlow border border-emeraldGlow/25">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> AI Infrastructure
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-void/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">
+              <i data-lucide="terminal-square" class="w-3.5 h-3.5"></i> Linux Administration
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-void/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">
+              <i data-lucide="network" class="w-3.5 h-3.5"></i> Networking Fundamentals
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-void/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10">
+              <i data-lucide="workflow" class="w-3.5 h-3.5"></i> CI/CD, DevOps &amp; Infrastructure Automation
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & LIVE GITHUB SHOWCASE -->
+    <section id="projects" class="reveal space-y-8">
+      <div class="border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
+        <span class="text-xs font-mono uppercase tracking-widest text-emeraldGlow font-semibold">04 / Delivery &amp; Open Code</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Projects &amp; GitHub</h2>
+      </div>
+
+      <!-- Selected Projects -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card spotlight-card p-6 rounded-2xl flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-cyanGlow font-semibold">Ongoing · Personal Project</span>
+              <i data-lucide="globe" class="w-4 h-4 text-cyanGlow"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">The Cloud Resume Challenge</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Hosting a static HTML/CSS portfolio on AWS S3, with Lambda and DynamoDB, using AWS SAM for infrastructure as code.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60 dark:border-white/5">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">AWS S3</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">AWS Lambda</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">DynamoDB</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">AWS SAM</span>
+          </div>
+        </div>
+
+        <div class="glass-card spotlight-card p-6 rounded-2xl flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-emeraldGlow font-semibold">Oct 2020 – Present</span>
+              <i data-lucide="globe" class="w-4 h-4 text-emeraldGlow"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Automation QA Lead · SRKay</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Leading web automation and Jenkins CI/CD, with responsibility for end-to-end testing and reusable Selenium frameworks.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60 dark:border-white/5">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">Selenium</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">Jenkins</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">Java</span>
+          </div>
+        </div>
+
+        <div class="glass-card spotlight-card p-6 rounded-2xl flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-indigoGlow font-semibold">May 2016 – Sept 2020</span>
+              <i data-lucide="smartphone" class="w-4 h-4 text-indigoGlow"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mobile Automation QA · LTIM</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Built and optimized mobile automation frameworks using SeeTest and Appium across iOS, Android, iPad, and mWeb.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60 dark:border-white/5">
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">SeeTest</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">Appium</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-void/70 text-slate-600 dark:text-slate-300">Mobile QA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live GitHub Repositories -->
+      <div class="space-y-4 pt-3 no-print">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-slate-200/70 dark:bg-surface text-slate-800 dark:text-white">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+              GitHub Repositories <span class="font-mono text-sm text-cyanGlow font-normal">@mrsky-lurk</span>
+            </h3>
+          </div>
+          <a href="https://github.com/mrsky-lurk?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cyanGlow hover:underline inline-flex items-center gap-1">
+            Explore Profile <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div id="github-repos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dynamically populated -->
+          <div class="glass-card p-5 rounded-2xl animate-pulse">
+            <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2 mb-3"></div>
+            <div class="h-3 bg-slate-200 dark:bg-slate-800 rounded w-full mb-2"></div>
+            <div class="h-3 bg-slate-200 dark:bg-slate-800 rounded w-3/4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="reveal space-y-6">
+      <div class="border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
+        <span class="text-xs font-mono uppercase tracking-widest text-indigoGlow font-semibold">05 / Academic Foundation</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Education</h2>
+      </div>
+
+      <div class="glass-card spotlight-card p-6 sm:p-7 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="p-3.5 rounded-2xl bg-indigoGlow/10 text-indigoGlow border border-indigoGlow/20 shrink-0">
+            <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Bachelor of Technology — Computer Science</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Undergraduate Engineering Degree in Computer Science</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-slate-100 dark:bg-void/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 self-start sm:self-auto">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigoGlow"></i>
+          2011 – 2015
+        </span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-white/[0.07] bg-white/60 dark:bg-void/80 backdrop-blur-md mt-20 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emeraldGlow"></span>
+        <p>&copy; <span id="year"></span> Abhisek Chowdhury. Engineered for clarity &amp; performance.</p>
+      </div>
+      <div class="flex items-center gap-6 font-mono text-xs">
+        <a href="https://github.com/mrsky-lurk/" target="_blank" rel="noopener noreferrer" class="hover:text-cyanGlow transition-colors">GitHub</a>
+        <a href="https://www.credly.com/users/abhishek-chowdhury.6e2afc29/badges/credly" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Credly</a>
+        <a href="mailto:abhisek.113062@gmail.com" class="hover:text-emeraldGlow transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Initialize Icons & Year
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = `${progress}%`;
+    });
+
+    // Spotlight Cursor Tracking on Cards
+    function attachSpotlightListeners() {
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+    }
+    attachSpotlightListeners();
+
+    // Intersection Observer for Smooth Scroll Reveals
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Copy to Clipboard + Toast
+    function copyText(text, message) {
+      navigator.clipboard.writeText(text).then(() => showToast(message));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // Interactive Terminal Commands
+    const terminalCommands = {
+      whoami: {
+        cmd: 'whoami',
+        output: `
+          <div class="pl-3.5 border-l-2 border-emeraldGlow/60 text-slate-300 space-y-1">
+            <div><span class="text-emeraldGlow font-semibold">Abhisek Chowdhury</span> — Automation Lead (10+ Yrs)</div>
+            <div>Location: Santoshpur, Kolkata, West Bengal</div>
+            <div>Focus: Scalable QA frameworks &amp; AWS Cloud infrastructure.</div>
+          </div>`
+      },
+      aws: {
+        cmd: 'aws sts get-caller-identity',
+        output: `
+          <div class="pl-3.5 border-l-2 border-amber-400/60 text-slate-300 space-y-1">
+            <div><span class="text-amber-300">Badge:</span> AWS Certified Cloud Practitioner (CLF-C02)</div>
+            <div><span class="text-amber-300">AWS Fundamentals:</span> Cloud concepts, services, and infrastructure</div>
+            <div><span class="text-amber-300">Credly:</span> <a href="https://www.credly.com/users/abhishek-chowdhury.6e2afc29/badges/credly" target="_blank" class="underline text-cyanGlow">Verify Credential &rarr;</a></div>
+          </div>`
+      },
+      suite: {
+        cmd: 'mvn test -Dsuite=HybridRegression -Dthreads=4',
+        output: `
+          <div class="pl-3.5 border-l-2 border-emeraldGlow/60 text-slate-300 space-y-1">
+            <div class="text-slate-400">[INFO] Reusable Selenium and Java framework</div>
+            <div>[INFO] Hybrid RESTful and SOAP API automation</div>
+            <div>[INFO] Jenkins CI/CD and end-to-end testing</div>
+            <div class="text-emeraldGlow font-semibold">Execution scheduler implemented.</div>
+          </div>`
+      },
+      interests: {
+        cmd: 'cat ~/current_interests.txt',
+        output: `
+          <div class="pl-3.5 border-l-2 border-indigoGlow/60 text-slate-300 space-y-1">
+            <div>&bull; AWS Cloud Services and Infrastructure</div>
+            <div>&bull; System Design and Systems Thinking</div>
+            <div>&bull; Linux Administration and Networking Fundamentals</div>
+            <div>&bull; CI/CD, DevOps, and AI Infrastructure</div>
+          </div>`
+      }
+    };
+
+    function runTerminalCmd(key) {
+      const container = document.getElementById('terminal-output');
+      const entry = terminalCommands[key];
+      if (!entry) return;
+
+      container.innerHTML = `
+        <div>
+          <span class="text-emeraldGlow">abhisek@aws-qa:~$</span> <span class="text-white font-medium">${entry.cmd}</span>
+        </div>
+        ${entry.output}
+        <div class="pt-1">
+          <span class="text-emeraldGlow">abhisek@aws-qa:~$</span> <span class="inline-block w-2 h-4 bg-cyanGlow align-middle cursor-blink"></span>
+        </div>
+      `;
+    }
+
+    // Skill Category Filter
+    const filterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-gradient-to-r', 'from-cyanGlow', 'to-sky-500', 'text-void', 'shadow-md', 'shadow-cyanGlow/20');
+          b.classList.add('bg-white/80', 'dark:bg-surface', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-white/10');
+        });
+        btn.classList.remove('bg-white/80', 'dark:bg-surface', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-white/10');
+        btn.classList.add('bg-gradient-to-r', 'from-cyanGlow', 'to-sky-500', 'text-void', 'shadow-md', 'shadow-cyanGlow/20');
+
+        const filter = btn.getAttribute('data-filter');
+        skillCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // GitHub Repositories Loader with Fallback
+    async function loadGitHubRepos() {
+      const fallbackRepos = [
+        {
+          name: 'selenium-hybrid-framework',
+          description: 'Scalable Web & API hybrid automation framework built with Core Java, Selenium WebDriver, TestNG, and Extent Reports.',
+          language: 'Java',
+          stargazers_count: 1,
+          html_url: 'https://github.com/mrsky-lurk/'
+        },
+        {
+          name: 'aws-cloud-devops-labs',
+          description: 'Exploring AWS cloud services, infrastructure, Linux fundamentals, and networking.',
+          language: 'Shell',
+          stargazers_count: 1,
+          html_url: 'https://github.com/mrsky-lurk/'
+        },
+        {
+          name: 'api-automation-restassured',
+          description: 'Automated RESTful API contract and regression validation suite designed for Jenkins CI/CD integration.',
+          language: 'Java',
+          stargazers_count: 1,
+          html_url: 'https://github.com/mrsky-lurk/'
+        }
+      ];
+
+      try {
+        const response = await fetch('https://api.github.com/users/mrsky-lurk/repos?sort=updated&per_page=6');
+        if (!response.ok) throw new Error('GitHub API limit');
+        const repos = await response.json();
+        const filtered = repos.filter(r => !r.fork).slice(0, 6);
+        renderRepos(filtered.length > 0 ? filtered : fallbackRepos);
+      } catch (err) {
+        renderRepos(fallbackRepos);
+      }
+    }
+
+    function renderRepos(repos) {
+      const repoContainer = document.getElementById('github-repos');
+      repoContainer.innerHTML = repos.map(repo => `
+        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="glass-card spotlight-card group p-5 rounded-2xl flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-semibold text-sm text-slate-900 dark:text-white group-hover:text-cyanGlow transition-colors truncate">
+                ${repo.name}
+              </span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-cyanGlow group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+              ${repo.description || 'Automation & Cloud engineering repository by Abhisek Chowdhury.'}
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-200/60 dark:border-white/5">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
+              ${repo.language || 'Code'}
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i>
+              ${repo.stargazers_count || 0}
+            </span>
+          </div>
+        </a>
+      `).join('');
+      lucide.createIcons();
+      attachSpotlightListeners();
+    }
+
+    loadGitHubRepos();
+  </script>
+</body>
+</html>
