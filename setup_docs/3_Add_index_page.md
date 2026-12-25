@@ -54,7 +54,7 @@ After deploying the SAM/CloudFormation stack, upload the website folder contents
 the bucket root:
 
 ```powershell
-aws-vault exec crc-usr --no-session -- aws s3 sync .\cloud-resume-challenge\portfolio-website s3://resume-website-crc
+aws-vault exec crc-usr --no-session -- aws s3 sync .\portfolio-website s3://resume-website-crc
 ```
 
 The S3 static website is up and running over **HTTP** at its regional S3 website

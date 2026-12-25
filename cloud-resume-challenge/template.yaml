@@ -19,10 +19,38 @@ Resources:
     Properties:
       BucketName: resume-website-crc
       # AccessControl: PublicRead
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls:  false
+        RestrictPublicBuckets: false
       WebsiteConfiguration:
         IndexDocument: index.html
         ErrorDocument: error.html
   
+  # Defining the CloudFront distribution for the S3 bucket
+  MyResumeDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig: 
+        Enabled: true
+        DefaultCacheBehavior:
+          TargetOriginId:  MyResumeOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          DefaultTTL: 0
+          MinTTL: 0
+          MaxTTL: 0
+          ForwardedValues:
+            QueryString: false
+        Origins:
+          - Id: MyResumeOrigin
+            DomainName: resume-website-crc.s3-website-ap-southeast-2.amazonaws.com
+            CustomOriginConfig:
+              OriginProtocolPolicy: http-only
+        DefaultRootObject: index.html
+            
+                
+
   MyResumeBucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
