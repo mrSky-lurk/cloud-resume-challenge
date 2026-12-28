@@ -26,11 +26,13 @@ common setup for a public static site; lets not use it to serve sensitive conten
 The S3 bucket and its public-read object policy remain in place, so the S3 website
 endpoint can still be accessed directly. 
 
-## Need to implement and read about
+## Next step: private S3 origin with OAC
 
-For a private bucket and HTTPS to the origin,
-use the S3 REST endpoint with Origin Access Control (OAC) instead; OAC does not work
-with an S3 website endpoint.
+This initial setup uses a public S3 website endpoint. The next step replaces it
+with a private S3 REST origin and Origin Access Control (OAC); OAC does not work
+with an S3 website endpoint. See
+[5_s3_rest_with_OAC.md](./5_s3_rest_with_OAC.md) for the updated configuration
+and why each setting is needed.
 
 ## Deploy and verify
 

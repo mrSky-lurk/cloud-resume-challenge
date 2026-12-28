@@ -20,10 +20,10 @@ Resources:
       BucketName: resume-website-crc
       # AccessControl: PublicRead
       PublicAccessBlockConfiguration:
-        BlockPublicAcls: false
-        BlockPublicPolicy: false
-        IgnorePublicAcls:  false
-        RestrictPublicBuckets: false
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls:  true
+        RestrictPublicBuckets: true
       WebsiteConfiguration:
         IndexDocument: index.html
         ErrorDocument: error.html
@@ -44,26 +44,48 @@ Resources:
             QueryString: false
         Origins:
           - Id: MyResumeOrigin
-            DomainName: resume-website-crc.s3-website-ap-southeast-2.amazonaws.com
-            CustomOriginConfig:
-              OriginProtocolPolicy: http-only
+          # The below commented-out lines was used to provide public s3-endpoint for the website which is replaced by s3 REST endpoint
+            # DomainName: resume-website-crc.s3-website-ap-southeast-2.amazonaws.com
+            # CustomOriginConfig:
+            #   OriginProtocolPolicy: http-only
+            DomainName: resume-website-crc.s3.ap-southeast-2.amazonaws.com
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+            OriginAccessControlId: !GetAtt ResumeWebsiteOAC.Id
         DefaultRootObject: index.html
-            
-                
+  
+  # Defining the cloudfront OAC          
+  ResumeWebsiteOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: ResumeWebsiteOAC
+        Description: OAC for the resume website
+        SigningBehavior: always
+        SigningProtocol: sigv4
+        OriginAccessControlOriginType: s3       
 
   MyResumeBucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
       Bucket: !Ref MyResume
       PolicyDocument:
-        Id: PublicReadBucketPolicyForMyResumeBucket
+        Id: BucketPolicyForMyResumeBucket
         Version: '2012-10-17'
         Statement:
-          - Action: 's3:GetObject'
+          # - Action: 's3:GetObject'
+          #   Effect: Allow
+          #   Resource: !Sub '${MyResume.Arn}/*'
+          #   Principal: '*'
+          - Sid: AllowCloudFrontServicePrincipalReadOnly
+            Action: 's3:GetObject'
             Effect: Allow
             Resource: !Sub '${MyResume.Arn}/*'
-            Principal: '*'
-  
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${MyResumeDistribution}'
 
   HelloWorldFunction:
     Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
