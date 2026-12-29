@@ -3,7 +3,7 @@ import json
 # import requests
 
 
-def lambda_handler(event, context):
+def put_visitor_count_handler(event, context):
     """Sample pure Lambda function
 
     Parameters
@@ -35,8 +35,17 @@ def lambda_handler(event, context):
 
     return {
         "statusCode": 200,
-        "body": json.dumps({
-            "message": "hello world",
+        "headers": {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "*",
+            "Access-Control-Allow-Headers": "*"
+        },
+        "body": json.dumps(
+            {
+            "message": "This is a PUT request to update the visitor count",
+            "count": 0
             # "location": ip.text.replace("\n", "")
-        }),
+            }
+        ),
     }

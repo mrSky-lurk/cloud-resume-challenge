@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from hello_world import app
+from get_visitor_count import app
 
 
 @pytest.fixture()
