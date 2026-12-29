@@ -87,31 +87,47 @@ Resources:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${MyResumeDistribution}'
 
-  HelloWorldFunction:
-    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+  getVisitorCountFunction:
+    Type: AWS::Serverless::Function
     Properties:
-      CodeUri: hello_world/
-      Handler: app.lambda_handler
+      CodeUri: get_visitor_count/
+      Handler: app.get_visitor_count_handler
       Runtime: python3.14
       Architectures:
       - x86_64
       Events:
-        HelloWorld:
-          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+        getVisitorCount:
+          Type: Api
           Properties:
-            Path: /hello
-            Method: get
+            Path: /get
+            Method: GET
+
+  putVisitorCountFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: put_visitor_count/
+      Handler: app.put_visitor_count_handler
+      Runtime: python3.14
+      Architectures:
+      - x86_64
+      Events:
+        putVisitorCount:
+          Type: Api
+          Properties:
+            Path: /put
+            Method: GET
+
 Outputs:
   # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
   # Find out more about other implicit resources you can reference within SAM
   # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
-  HelloWorldApi:
-    Description: API Gateway endpoint URL for Prod stage for Hello World 
+  getVisitorCountApi:
+    Description: API Gateway endpoint URL for Prod stage for Get Visitor Count
       function
-    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/hello/"
-  HelloWorldFunction:
-    Description: Hello World Lambda Function ARN
-    Value: !GetAtt HelloWorldFunction.Arn
-  HelloWorldFunctionIamRole:
-    Description: Implicit IAM Role created for Hello World function
-    Value: !GetAtt HelloWorldFunctionRole.Arn
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/get/"
+  getVisitorCountFunction:
+    Description: Get Visitor Count Lambda Function ARN
+    Value: !GetAtt getVisitorCountFunction.Arn
+  getVisitorCountFunctionIamRole:
+    Description: Implicit IAM Role created for Get Visitor Count function
+    Value: !GetAtt getVisitorCountFunctionRole.Arn
