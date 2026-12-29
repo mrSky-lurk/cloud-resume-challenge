@@ -35,8 +35,17 @@ def lambda_handler(event, context):
 
     return {
         "statusCode": 200,
-        "body": json.dumps({
+        "headers": {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "*",
+            "Access-Control-Allow-Headers": "*"
+        },
+        "body": json.dumps(
+            {
             "message": "hello world",
+            "count": 2
             # "location": ip.text.replace("\n", "")
-        }),
+            }
+        ),
     }
