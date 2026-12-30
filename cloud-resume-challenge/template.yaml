@@ -87,7 +87,20 @@ Resources:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${MyResumeDistribution}'
 
-  getVisitorCountFunction:
+  DynamoDBTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: cloud-resume-challenge-visitorCount-table
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST  
+
+
+  GetVisitorCountFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: get_visitor_count/
@@ -102,7 +115,7 @@ Resources:
             Path: /get
             Method: GET
 
-  putVisitorCountFunction:
+  PutVisitorCountFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: put_visitor_count/
@@ -110,6 +123,9 @@ Resources:
       Runtime: python3.14
       Architectures:
       - x86_64
+      Policies: 
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DynamoDBTable
       Events:
         putVisitorCount:
           Type: Api
@@ -121,13 +137,13 @@ Outputs:
   # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
   # Find out more about other implicit resources you can reference within SAM
   # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
-  getVisitorCountApi:
+  GetVisitorCountApi:
     Description: API Gateway endpoint URL for Prod stage for Get Visitor Count
       function
     Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/get/"
-  getVisitorCountFunction:
+  GetVisitorCountFunction:
     Description: Get Visitor Count Lambda Function ARN
-    Value: !GetAtt getVisitorCountFunction.Arn
-  getVisitorCountFunctionIamRole:
+    Value: !GetAtt GetVisitorCountFunction.Arn
+  GetVisitorCountFunctionIamRole:
     Description: Implicit IAM Role created for Get Visitor Count function
-    Value: !GetAtt getVisitorCountFunctionRole.Arn
+    Value: !GetAtt GetVisitorCountFunctionRole.Arn
