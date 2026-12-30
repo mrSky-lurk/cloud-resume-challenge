@@ -17,7 +17,7 @@ def put_visitor_count_handler(event, context):
         ReturnValues="UPDATED_NEW"
     )
 
-    return get_response_json(200, "Visitor count updated successfully. \nTotal count: {}".format(response["Attributes"]["count"]))
+    return get_response_json(200, "Visitor count updated successfully. Total count: {}".format(response["Attributes"]["count"]))
     
 
 def get_response_json(statusCode, msg):

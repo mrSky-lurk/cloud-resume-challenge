@@ -1,0 +1,141 @@
+# Connect the PUT visitor count to DynamoDB
+
+This step adds DynamoDB persistence to the visitor-count flow. The PUT Lambda
+now increments the stored count, while the GET Lambda and portfolio frontend
+still need to be updated.
+
+The relevant changes are:
+
+- [`cloud-resume-challenge/template.yaml`](../cloud-resume-challenge/template.yaml)
+- [`cloud-resume-challenge/put_visitor_count/app.py`](../cloud-resume-challenge/put_visitor_count/app.py)
+
+## DynamoDB table
+
+The SAM template defines an on-demand table named
+`cloud-resume-challenge-visitorCount-table`.
+
+```yaml
+DynamoDBTable:
+  Type: AWS::DynamoDB::Table
+  Properties:
+    TableName: cloud-resume-challenge-visitorCount-table
+    AttributeDefinitions:
+      - AttributeName: id
+        AttributeType: S
+    KeySchema:
+      - AttributeName: id
+        KeyType: HASH
+    BillingMode: PAY_PER_REQUEST
+```
+
+The table uses `id` as its partition key. The visitor counter is stored with:
+
+```json
+{
+  "id": "visitor_count",
+  "count": 1
+}
+```
+
+## DynamoDB permissions
+
+The PUT Lambda receives `DynamoDBCrudPolicy` for the table:
+
+```yaml
+PutVisitorCountFunction:
+  Type: AWS::Serverless::Function
+  Properties:
+    CodeUri: put_visitor_count/
+    Handler: app.put_visitor_count_handler
+    Runtime: python3.14
+    Architectures:
+      - x86_64
+    Policies:
+      - DynamoDBCrudPolicy:
+          TableName: !Ref DynamoDBTable
+```
+
+## PUT Lambda implementation
+
+`put_visitor_count/app.py` obtains a DynamoDB table resource and atomically
+increments the `count` attribute:
+
+```python
+dynamodb = boto3.resource("dynamodb")
+table = dynamodb.Table("cloud-resume-challenge-visitorCount-table")
+
+response = table.update_item(
+    Key={"id": "visitor_count"},
+    UpdateExpression="ADD #count :val",
+    ExpressionAttributeNames={"#count": "count"},
+    ExpressionAttributeValues={":val": 1},
+    ReturnValues="UPDATED_NEW"
+)
+```
+
+The update expression uses `ADD` so DynamoDB increments the existing numeric
+value without a read/modify/write operation. If the item or `count` attribute
+does not exist, DynamoDB creates the item or attribute with the incremented
+value.
+
+`UPDATED_NEW` returns the new count after the update. The Lambda currently
+includes that value in the response message:
+
+```json
+{
+  "message": "Visitor count updated successfully. \nTotal count: 1"
+}
+```
+
+The Lambda also returns the following CORS headers:
+
+```json
+{
+  "Content-Type": "application/json",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "*",
+  "Access-Control-Allow-Headers": "*"
+}
+```
+
+## API route
+
+The PUT Lambda is currently exposed as a GET route in `template.yaml`:
+
+```yaml
+Events:
+  putVisitorCount:
+    Type: Api
+    Properties:
+      Path: /put
+      Method: GET
+```
+
+The route can be invoked for testing at:
+
+```text
+https://at48604byj.execute-api.ap-southeast-2.amazonaws.com/Prod/put
+```
+
+Change `Method: GET` to `Method: PUT` when the API is ready to use an actual
+PUT request:
+
+```yaml
+Method: PUT
+```
+
+## Build and deploy
+
+Each successful request should increment the `count` item in DynamoDB and
+return the updated total in the response message.
+
+## Pending work
+
+The following parts of the visitor-counter flow are not implemented yet:
+
+- update `get_visitor_count/app.py` to retrieve `count` from DynamoDB;
+- grant the GET Lambda read-only DynamoDB access;
+- change `/put` from `Method: GET` to `Method: PUT`;
+- update `index.html` to fetch and update the visitor count;
+- return `count` as a separate JSON field if the frontend should consume it
+  directly;

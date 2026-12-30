@@ -64,13 +64,26 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
-    fetch("https://at48604byj.execute-api.ap-southeast-2.amazonaws.com/Prod/get")
-      .then(response => response.json())
-      .then(data =>
-        {
-          document.getElementById("profile-visitor-count").innerText = data.count,
-          document.getElementById("profile-visitor-message").innerText = data.message
-        })
+    async function updateVisitorCount() {
+      const putResponse = await fetch("https://at48604byj.execute-api.ap-southeast-2.amazonaws.com/Prod/put", {
+        method: "PUT"
+      });
+
+      if (!putResponse.ok) {
+        throw new Error("Visitor count was not updated");
+      }
+
+      const getResponse = await fetch("https://at48604byj.execute-api.ap-southeast-2.amazonaws.com/Prod/get");
+
+      if (!getResponse.ok) {
+        throw new Error("Visitor count could not be retrieved");
+      }
+
+      const data = await getResponse.json();
+      document.getElementById("profile-visitor-count").innerText = data.count;
+    }
+
+    updateVisitorCount().catch(error => console.error(error));
   </script>
 </head>
 <body class="bg-architect-light dark:bg-architect-dark text-slate-900 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyanGlow/30 selection:text-cyanGlow">
@@ -231,7 +244,7 @@
           <i data-lucide="eye" class="h-4 w-4"></i>
           Profile Visitor
         </span>
-        <span id="profile-visitor-count" class="font-mono text-sm font-semibold text-cyanGlow">...</span>
+        <span id="profile-visitor-count" class="font-mono text-sm font-semibold text-cyanGlow">loading...</span>
       </div>
 
       <!-- Right Column: Elevated Interactive CLI Terminal -->

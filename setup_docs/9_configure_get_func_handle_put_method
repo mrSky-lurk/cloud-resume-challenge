@@ -1,0 +1,104 @@
+# Configure the DynamoDB visitor counter
+
+This step completes the visitor-count flow:
+
+- GET reads the count from DynamoDB.
+- PUT increases the count.
+- The portfolio page updates the count after the PUT completes.
+
+## Changes made
+
+The GET Lambda now reads the item with key `id: visitor_count` and returns its
+`count` value:
+
+```python
+response = table.get_item(Key={"id": "visitor_count"})
+count = response.get("Item", {}).get("count", 0)
+```
+
+The table resource is also checked, and the Lambda returns `404` when the
+visitor-count item is missing.
+
+The GET Lambda received read-only permission:
+
+```yaml
+Policies:
+  - DynamoDBReadPolicy:
+      TableName: !Ref DynamoDBTable
+```
+
+The `/put` route was changed from `GET` to `PUT`.
+
+The portfolio now waits for PUT to finish before calling GET:
+
+```javascript
+async function updateVisitorCount() {
+  const putResponse = await fetch("/Prod/put", { method: "PUT" });
+
+  if (!putResponse.ok) {
+    throw new Error("Visitor count was not updated");
+  }
+
+  const getResponse = await fetch("/Prod/get");
+
+  if (!getResponse.ok) {
+    throw new Error("Visitor count could not be retrieved");
+  }
+
+  const data = await getResponse.json();
+  document.getElementById("profile-visitor-count").innerText = data.count;
+}
+```
+
+## Challenges faced
+
+### PUT route returned an internal server error
+
+API Gateway reached the PUT Lambda, but the Lambda raised an exception while
+updating DynamoDB.
+
+**Cause:** DynamoDB permissions or Lambda execution errors.
+
+**Resolved by:** checking Lambda logs and granting the PUT function the
+`DynamoDBCrudPolicy`.
+
+### Browser showed `Missing Authentication Token`
+
+The browser or Windows command prompt sent a `GET` request to `/Prod/put`.
+
+**Cause:** a normal browser address-bar request and plain `curl` default to GET,
+but `/Prod/put` now accepts only PUT.
+
+**Resolved by:** calling the endpoint with `method: "PUT"` and using
+`curl.exe -X PUT`.
+
+### Browser sent an OPTIONS request and received `403 Forbidden`
+
+The website is served by CloudFront and calls a different API Gateway origin.
+Browsers therefore send a CORS preflight request before PUT.
+
+**Cause:** API Gateway had no configuration for browser `OPTIONS` requests.
+The Lambda CORS headers alone were not enough because the browser did not reach
+the Lambda during preflight.
+
+**Resolved by:** adding CORS configuration at the SAM API level:
+
+```yaml
+Globals:
+  Api:
+    Cors:
+      AllowMethods: "'OPTIONS,GET,PUT'"
+      AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+      AllowOrigin: "'*'"
+```
+
+This allows the implicit API Gateway resource to handle CORS and OPTIONS.
+
+### The displayed count was one refresh behind
+
+The page started the PUT and GET requests at the same time.
+
+**Cause:** GET could read DynamoDB before PUT finished updating it.
+
+**Resolved by:** making the frontend asynchronous and calling GET only after the
+PUT response succeeds.
